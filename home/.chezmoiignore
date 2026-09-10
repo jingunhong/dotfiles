@@ -5,4 +5,5 @@
 .zshrc
 .config/ghostty
 .config/zsh
+.config/zsh/**
 {{ end }}
