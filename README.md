@@ -24,8 +24,9 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply jingunhong/dotfiles
 
 This installs chezmoi into `~/.local/bin` (the `/lb` suffix; the default
 installs into `./bin`), clones this repo, prompts once for
-the machine role and git identity, applies all dotfiles, installs mise, and
-runs `mise install` for the whole toolchain. Safe to re-run.
+the machine role and git identity, applies all dotfiles, installs mise, runs
+`mise install` for the whole toolchain, and installs the Codex CLI. Safe to
+re-run.
 
 You will be prompted for:
 
@@ -48,6 +49,15 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply jingunhong/dotfiles \
 Then restart your shell (or `exec $SHELL -l`) so mise activation takes effect,
 and start Neovim once — `vim.pack` clones plugins and mason installs the LSP
 servers (clangd, basedpyright, ruff) on first launch.
+
+**Codex CLI** is installed by the bootstrap through its native installer, not
+mise (`run_once_after_28-install-codex`): the binary is linked into
+`~/.local/bin` and releases are kept under `~/.codex`. If the download is
+blocked, the apply still completes and prints the command to retry by hand:
+
+```sh
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
 
 ### Prerequisites the bootstrap checks but does not install
 
@@ -150,5 +160,6 @@ home/
     ├── run_once_before_10-install-mise.sh.tmpl
     ├── run_once_after_20-mise-install.sh.tmpl
     ├── run_once_after_25-macos-apps.sh.tmpl   # brew: tmux, ghostty, fonts
+    ├── run_once_after_28-install-codex.sh.tmpl # Codex CLI native installer
     └── run_once_after_30-checks.sh.tmpl       # compiler/tmux/claude checks
 ```
