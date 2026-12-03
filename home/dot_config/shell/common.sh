@@ -47,4 +47,6 @@ alias g=git
 alias gs='git status'
 alias gd='git diff'
 alias gl='git log --oneline -20'
-alias ta='tmux attach || tmux new'
+# Pin to a named session: on shared GPU hosts agent harnesses spawn their own
+# tmux sessions, and a bare `tmux attach` can land inside one of those.
+alias ta='tmux new -A -s main'
