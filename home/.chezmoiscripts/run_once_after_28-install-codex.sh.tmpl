@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Codex CLI installs via its native installer (not mise): a static binary
+# symlinked into ~/.local/bin, with releases kept under ~/.codex. No root.
+
+# ~/.local/bin must be on PATH before the installer runs; otherwise it appends
+# a PATH block to the shell rc file, which chezmoi manages.
+export PATH="$HOME/.local/bin:$PATH"
+
+if command -v codex >/dev/null 2>&1; then
+  echo "codex already installed ($(command -v codex))"
+  exit 0
+fi
+
+# CODEX_NON_INTERACTIVE skips the installer's "Start Codex now?" prompt.
+# A failed install (e.g. the host is blocked on a corporate network) must not
+# abort the rest of the apply, so the result is checked afterwards instead.
+curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh || true
+
+if command -v codex >/dev/null 2>&1; then
+  echo "ok: codex installed ($(codex --version 2>/dev/null || echo 'version unknown'))"
+else
+  echo "note: Codex CLI install failed; dotfiles are applied. Retry with:" >&2
+  echo "  curl -fsSL https://chatgpt.com/codex/install.sh | sh" >&2
+fi

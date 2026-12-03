@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Claude Code installs via its native installer (not mise): the binary lands
+# in ~/.local/bin and keeps itself up to date. No root.
+
+# Keep ~/.local/bin on PATH for the installer so it has no reason to touch the
+# shell rc file, which chezmoi manages.
+export PATH="$HOME/.local/bin:$PATH"
+
+if command -v claude >/dev/null 2>&1; then
+  echo "claude already installed ($(command -v claude))"
+  exit 0
+fi
+
+# The installer is a bash script. A failed install (e.g. the host is blocked
+# on a corporate network) must not abort the rest of the apply, so the result
+# is checked afterwards instead.
+curl -fsSL https://claude.ai/install.sh | bash || true
+
+if command -v claude >/dev/null 2>&1; then
+  echo "ok: claude installed ($(claude --version 2>/dev/null || echo 'version unknown'))"
+else
+  echo "note: Claude Code install failed; dotfiles are applied. Retry with:" >&2
+  echo "  curl -fsSL https://claude.ai/install.sh | bash" >&2
+fi

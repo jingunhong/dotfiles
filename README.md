@@ -24,8 +24,9 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply jingunhong/dotfiles
 
 This installs chezmoi into `~/.local/bin` (the `/lb` suffix; the default
 installs into `./bin`), clones this repo, prompts once for
-the machine role and git identity, applies all dotfiles, installs mise, and
-runs `mise install` for the whole toolchain. Safe to re-run.
+the machine role and git identity, applies all dotfiles, installs mise, runs
+`mise install` for the whole toolchain, and installs the coding agents (Claude
+Code and the Codex CLI). Safe to re-run.
 
 You will be prompted for:
 
@@ -49,6 +50,18 @@ Then restart your shell (or `exec $SHELL -l`) so mise activation takes effect,
 and start Neovim once — `vim.pack` clones plugins and mason installs the LSP
 servers (clangd, basedpyright, ruff) on first launch.
 
+**Coding agents** — Claude Code and the Codex CLI are installed by the
+bootstrap through their native installers, not mise
+(`run_once_after_28-install-codex`, `run_once_after_29-install-claude-code`).
+Both land in `~/.local/bin` and need no root; each is skipped when its command
+is already on `PATH`. If a download is blocked, the apply still completes and
+prints the command to retry by hand:
+
+```sh
+curl -fsSL https://claude.ai/install.sh | bash
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
 ### Prerequisites the bootstrap checks but does not install
 
 - **C compiler** (`cc`/`gcc`/`clang`) — needed by nvim-treesitter to build
@@ -58,11 +71,6 @@ servers (clangd, basedpyright, ruff) on first launch.
 - **tmux** on Ubuntu — `sudo apt install tmux`. (On `suse` the bootstrap
   installs a static binary automatically; on `mac` it comes via the Homebrew
   step below.)
-- **Claude Code** — installs via its native installer, not mise:
-
-  ```sh
-  curl -fsSL https://claude.ai/install.sh | bash
-  ```
 
 ### macOS extras (Homebrew: GUI apps, fonts, tmux — nothing else)
 
@@ -149,6 +157,8 @@ home/
 └── .chezmoiscripts/
     ├── run_once_before_10-install-mise.sh.tmpl
     ├── run_once_after_20-mise-install.sh.tmpl
-    ├── run_once_after_25-macos-apps.sh.tmpl   # brew: tmux, ghostty, fonts
-    └── run_once_after_30-checks.sh.tmpl       # compiler/tmux/claude checks
+    ├── run_once_after_25-macos-apps.sh.tmpl           # brew: tmux, ghostty, fonts
+    ├── run_once_after_28-install-codex.sh.tmpl        # Codex CLI native installer
+    ├── run_once_after_29-install-claude-code.sh.tmpl  # Claude Code native installer
+    └── run_once_after_30-checks.sh.tmpl               # compiler/tmux checks
 ```
