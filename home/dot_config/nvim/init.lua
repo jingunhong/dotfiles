@@ -14,6 +14,20 @@ vim.g.maplocalleader = ' '
 vim.o.number = true
 vim.o.mouse = 'a'
 vim.o.showmode = false
+-- Remote hosts are reached over SSH/tmux, where the terminal never answers the
+-- background-colour query (E1568); setting it explicitly skips the query.
+vim.o.background = 'dark'
+-- Headless Linux hosts have no clipboard tool: copy via OSC 52 (tmux forwards
+-- it with `set-clipboard on`), paste from the unnamed register.
+if vim.fn.has 'mac' == 0 then
+  local osc52 = require 'vim.ui.clipboard.osc52'
+  local function paste() return { vim.fn.split(vim.fn.getreg '', '\n'), vim.fn.getregtype '' } end
+  vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = { ['+'] = osc52.copy '+', ['*'] = osc52.copy '*' },
+    paste = { ['+'] = paste, ['*'] = paste },
+  }
+end
 vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 vim.o.breakindent = true
 vim.o.undofile = true
