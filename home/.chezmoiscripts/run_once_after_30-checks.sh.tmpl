@@ -57,14 +57,6 @@ else
 {{- end }}
 fi
 
-# --- Claude Code (installs via its native installer, not via mise) ----------
-if command -v claude >/dev/null 2>&1; then
-  echo "ok: claude found"
-else
-  echo "note: Claude Code not installed. Install with:"
-  echo "  curl -fsSL https://claude.ai/install.sh | bash"
-fi
-
 if [ "$fail" -ne 0 ]; then
   echo "checks finished with missing pieces (see above); dotfiles are applied" >&2
 fi
