@@ -27,8 +27,30 @@ else
 fi
 
 # --- tmux --------------------------------------------------------------------
+# The static build is pinned on purpose. tmux 3.7 repaints the whole pane at
+# the end of every synchronized-output update (ESC[?2026h ... ESC[?2026l), and
+# Neovim and Claude Code wrap each redraw in one once the terminal reports
+# support. Over SSH that was tens of KB per keystroke instead of ~1 KB. 3.6b
+# does not implement the mode, so applications send incremental updates.
+# Before bumping, check that a one-character update wrapped in those markers
+# still costs a few bytes on the new version, not a full pane.
+tmux_static_version="v3.6b"
+tmux_static_url="https://github.com/mjakob-gh/build-static-tmux/releases/download/$tmux_static_version/tmux.linux-amd64.gz"
+
 if command -v tmux >/dev/null 2>&1; then
   echo "ok: tmux found ($(command -v tmux))"
+{{- if ne .chezmoi.os "darwin" }}
+  # An existing tmux is never replaced automatically (a running server would
+  # be left talking to a different client version), so only warn.
+  case "$(tmux -V 2>/dev/null)" in
+    "tmux 3.7"*)
+      echo "WARN: $(tmux -V) repaints the whole pane on every synchronized update; slow over SSH." >&2
+      echo "  To switch to static $tmux_static_version (x86_64; the second line ends all tmux sessions):" >&2
+      echo "    curl -fsSL $tmux_static_url | gunzip > ~/.local/bin/tmux.new && chmod +x ~/.local/bin/tmux.new" >&2
+      echo "    tmux kill-server; mv ~/.local/bin/tmux.new ~/.local/bin/tmux" >&2
+      ;;
+  esac
+{{- end }}
 else
 {{- if eq .chezmoi.os "darwin" }}
   fail=1
@@ -40,10 +62,9 @@ else
   # No root on SLE: fall back to a fully static binary in ~/.local/bin.
   arch="$(uname -m)"
   if [ "$arch" = "x86_64" ]; then
-    echo "tmux missing; installing static binary into ~/.local/bin"
+    echo "tmux missing; installing static $tmux_static_version into ~/.local/bin"
     tmpfile="$(mktemp)"
-    curl -fsSL -o "$tmpfile" \
-      https://github.com/mjakob-gh/build-static-tmux/releases/latest/download/tmux.linux-amd64.gz
+    curl -fsSL -o "$tmpfile" "$tmux_static_url"
     mkdir -p "$HOME/.local/bin"
     gunzip -c "$tmpfile" > "$HOME/.local/bin/tmux"
     rm -f "$tmpfile"
