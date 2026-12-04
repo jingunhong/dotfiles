@@ -8,7 +8,7 @@ into `$HOME` — no root needed anywhere.
 | Concern | Tool |
 |---|---|
 | Dotfiles | chezmoi |
-| Multiplexer | tmux (system package, or static binary in `~/.local/bin` on no-root SLE) |
+| Multiplexer | tmux (system package, or static binary pinned to 3.6b in `~/.local/bin` on no-root SLE) |
 | Runtimes + CLI tools | mise (python, node, neovim ≥ 0.12, ripgrep, fd, fzf, delta, uv, tree-sitter) |
 | Editor | Neovim, kickstart-derived config on `vim.pack` (fzf-lua, oil.nvim, gitsigns, mason; clangd + basedpyright + ruff) |
 | Diff review | delta as git pager |
@@ -31,8 +31,9 @@ Code and the Codex CLI). Safe to re-run.
 You will be prompted for:
 
 - **Machine role** — one of:
-  - `suse` — SUSE Linux Enterprise host, no root; a static tmux is
-    downloaded to `~/.local/bin` if the system has none
+  - `suse` — SUSE Linux Enterprise host, no root; a static tmux (pinned to
+    3.6b, see the checks script for why) is downloaded to `~/.local/bin` if
+    the system has none
   - `ubuntu` — small Ubuntu VM (limited RAM; footprint kept light)
   - `mac` — macOS laptop
 - **Git author name / email** — written into `~/.gitconfig`
