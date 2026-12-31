@@ -2,6 +2,8 @@
 set -eu
 
 # Runs after dotfiles are applied so ~/.config/mise/config.toml is in place.
+# The hash makes this run again whenever the tool list changes:
+# {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
 
 export PATH="$HOME/.local/bin:$PATH"
 
