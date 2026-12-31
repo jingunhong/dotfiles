@@ -2,9 +2,9 @@
 # Docs: https://ghostty.org/docs/config
 
 font-family = CaskaydiaMono Nerd Font
-# Caskaydia has no Hangul; without this macOS picks PCMyungjo, a serif. Not a
-# second font-family: that would also take over Latin if Caskaydia isn't found.
-font-codepoint-map = U+1100-U+11FF,U+3130-U+318F,U+A960-U+A97F,U+AC00-U+D7FF=Apple SD Gothic Neo
+# Caskaydia has no Hangul; without this macOS picks PCMyungjo, a serif. Not
+# font-codepoint-map: Ghostty enlarges mapped fonts to fill two cells.
+font-family = D2Coding
 # Bold as the default weight
 font-style = Bold
 font-size = 15
