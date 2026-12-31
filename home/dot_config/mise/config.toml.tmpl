@@ -23,4 +23,6 @@ tree-sitter = "{{ if eq .role "suse" }}0.24.7{{ else }}latest{{ end }}"
 {{- if eq .chezmoi.os "darwin" }}
 # Android builds (dungeon-online): Gradle and sdkmanager run on it.
 java = "temurin-21"
+# Antigravity CLI. Its own installer edits the shell rc files chezmoi manages.
+agy = "latest"
 {{- end }}

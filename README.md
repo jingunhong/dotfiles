@@ -9,7 +9,7 @@ into `$HOME` — no root needed anywhere.
 |---|---|
 | Dotfiles | chezmoi |
 | Multiplexer | tmux (system package, or static binary pinned to 3.6b in `~/.local/bin` on no-root SLE) |
-| Runtimes + CLI tools | mise (python, node, neovim ≥ 0.12, ripgrep, fd, fzf, delta, gh, uv, tree-sitter; Java on macOS) |
+| Runtimes + CLI tools | mise (python, node, neovim ≥ 0.12, ripgrep, fd, fzf, delta, gh, uv, tree-sitter; Java and agy on macOS) |
 | Editor | Neovim, kickstart-derived config on `vim.pack` (fzf-lua, oil.nvim, gitsigns, mason; clangd + basedpyright + ruff) |
 | Diff review | delta as git pager |
 | macOS Homebrew | GUI apps, fonts, tmux, ffmpeg, and the Android SDK tools ONLY |
@@ -107,12 +107,12 @@ chezmoi cd                     # drop into the repo checkout
 
 ### Add or upgrade a tool
 
-Edit the global mise config, apply, install:
+Edit the global mise config and apply; a changed tool list also runs
+`mise install`:
 
 ```sh
 chezmoi edit ~/.config/mise/config.toml
 chezmoi apply
-mise install
 ```
 
 ### Change the machine role or git identity
