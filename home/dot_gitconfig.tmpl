@@ -26,3 +26,12 @@
 
 [push]
 	autoSetupRemote = true
+
+# What `gh auth login` would add itself. Kept here so it finds gh already set
+# up and leaves this managed file alone.
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential

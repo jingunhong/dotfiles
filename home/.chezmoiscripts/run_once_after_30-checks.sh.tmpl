@@ -5,7 +5,7 @@ set -eu
 # exception is a static tmux binary into ~/.local/bin when the system has none
 # and we can't get one any other way (the no-root SLE case).
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH:/opt/homebrew/bin"
 
 fail=0
 
