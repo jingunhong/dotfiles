@@ -6,6 +6,9 @@ set -eu
 # macOS (all other CLI dev tools belong to mise). Installing brew itself needs
 # admin rights, so don't attempt that here.
 
+# A terminal opened before brew was installed doesn't have it on PATH yet.
+export PATH="$PATH:/opt/homebrew/bin"
+
 if ! command -v brew >/dev/null 2>&1; then
   echo "note: Homebrew not installed; skipping GUI apps and fonts." >&2
   echo "  Install it (https://brew.sh), then run:" >&2

@@ -147,7 +147,7 @@ home/
 ├── .chezmoi.toml.tmpl         # role + git identity prompts (asked once)
 ├── .chezmoiignore             # .zshrc only on macOS, .bashrc only on Linux
 ├── dot_tmux.conf              # C-a prefix, vi copy mode, focus-events on
-├── dot_gitconfig.tmpl         # delta as pager
+├── dot_gitconfig.tmpl         # delta as pager, gh for GitHub credentials
 ├── dot_bashrc.tmpl            # Linux shells
 ├── dot_zshrc.tmpl             # macOS
 ├── dot_config/
