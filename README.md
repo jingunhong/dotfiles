@@ -81,13 +81,13 @@ If Homebrew is present, the bootstrap installs these automatically
 
 ```sh
 brew install tmux ffmpeg
-brew install --cask ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font android-commandlinetools
+brew install --cask ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font font-d2coding android-commandlinetools
 ```
 
 Ghostty is the terminal frontend, configured by the managed
-`~/.config/ghostty/config`: CaskaydiaMono Nerd Font (Cascadia Code),
-**bold as the default weight**. All multiplexing/persistence lives in the
-remote tmux, so the frontend stays a thin, fast client.
+`~/.config/ghostty/config`: CaskaydiaMono Nerd Font (Cascadia Code) with
+D2Coding for Hangul, **bold as the default weight**. All
+multiplexing/persistence lives in the remote tmux, so the frontend stays a thin, fast client.
 
 **Important:** CLI dev tools are owned by mise, not brew. If brew-installed
 duplicates exist (node, python, ripgrep, fd, fzf, delta, neovim, …),

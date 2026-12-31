@@ -12,7 +12,7 @@ export PATH="$PATH:/opt/homebrew/bin"
 if ! command -v brew >/dev/null 2>&1; then
   echo "note: Homebrew not installed; skipping GUI apps and fonts." >&2
   echo "  Install it (https://brew.sh), then run:" >&2
-  echo "  brew install tmux ffmpeg && brew install --cask ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font android-commandlinetools" >&2
+  echo "  brew install tmux ffmpeg && brew install --cask ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font font-d2coding android-commandlinetools" >&2
   exit 0
 fi
 
@@ -20,7 +20,7 @@ for formula in tmux ffmpeg; do
   brew list --formula "$formula" >/dev/null 2>&1 || brew install "$formula"
 done
 
-for cask in ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font android-commandlinetools; do
+for cask in ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font font-d2coding android-commandlinetools; do
   brew list --cask "$cask" >/dev/null 2>&1 || brew install --cask "$cask"
 done
 {{ end -}}
