@@ -2,6 +2,8 @@
 # Docs: https://ghostty.org/docs/config
 
 font-family = CaskaydiaMono Nerd Font
+# Caskaydia has no Hangul; without this macOS picks PCMyungjo, a serif
+font-family = Apple SD Gothic Neo
 # Bold as the default weight
 font-style = Bold
 font-size = 15
