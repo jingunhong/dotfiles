@@ -11,11 +11,16 @@ ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
 delta = "latest"
+gh = "latest"
 starship = "latest"
 uv = "latest"
 # mise drives rustup under the hood, reusing ~/.rustup and ~/.cargo.
-rust = "latest"
+rust = "stable"
 # needed by nvim-treesitter to build parsers. Prebuilt binaries after 0.24.x
 # are compiled on Ubuntu 24.04 and need glibc >= 2.39, newer than SLE ships,
 # so the suse role pins the last release that runs there.
 tree-sitter = "{{ if eq .role "suse" }}0.24.7{{ else }}latest{{ end }}"
+{{- if eq .chezmoi.os "darwin" }}
+# Android builds (dungeon-online): Gradle and sdkmanager run on it.
+java = "temurin-21"
+{{- end }}

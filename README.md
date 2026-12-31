@@ -9,10 +9,10 @@ into `$HOME` — no root needed anywhere.
 |---|---|
 | Dotfiles | chezmoi |
 | Multiplexer | tmux (system package, or static binary pinned to 3.6b in `~/.local/bin` on no-root SLE) |
-| Runtimes + CLI tools | mise (python, node, neovim ≥ 0.12, ripgrep, fd, fzf, delta, uv, tree-sitter) |
+| Runtimes + CLI tools | mise (python, node, neovim ≥ 0.12, ripgrep, fd, fzf, delta, gh, uv, tree-sitter; Java on macOS) |
 | Editor | Neovim, kickstart-derived config on `vim.pack` (fzf-lua, oil.nvim, gitsigns, mason; clangd + basedpyright + ruff) |
 | Diff review | delta as git pager |
-| macOS Homebrew | GUI apps, fonts, and tmux ONLY |
+| macOS Homebrew | GUI apps, fonts, tmux, ffmpeg, and the Android SDK tools ONLY |
 
 ## Setup
 
@@ -35,7 +35,7 @@ You will be prompted for:
     3.6b, see the checks script for why) is downloaded to `~/.local/bin` if
     the system has none
   - `ubuntu` — small Ubuntu VM (limited RAM; footprint kept light)
-  - `mac` — macOS laptop
+  - `mac` — macOS
 - **Git author name / email** — written into `~/.gitconfig`
 
 Non-interactive (e.g. provisioning scripts):
@@ -73,15 +73,15 @@ curl -fsSL https://chatgpt.com/codex/install.sh | sh
   installs a static binary automatically; on `mac` it comes via the Homebrew
   step below.)
 
-### macOS extras (Homebrew: GUI apps, fonts, tmux — nothing else)
+### macOS extras (Homebrew: GUI apps, fonts, tmux, ffmpeg, Android SDK tools)
 
 If Homebrew is present, the bootstrap installs these automatically
 (`run_once_after_25-macos-apps`); otherwise install brew first
 (https://brew.sh), then:
 
 ```sh
-brew install tmux
-brew install --cask ghostty font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font
+brew install tmux ffmpeg
+brew install --cask ghostty stats font-caskaydia-cove-nerd-font font-caskaydia-mono-nerd-font android-commandlinetools
 ```
 
 Ghostty is the terminal frontend, configured by the managed
@@ -158,7 +158,7 @@ home/
 └── .chezmoiscripts/
     ├── run_once_before_10-install-mise.sh.tmpl
     ├── run_once_after_20-mise-install.sh.tmpl
-    ├── run_once_after_25-macos-apps.sh.tmpl           # brew: tmux, ghostty, fonts
+    ├── run_once_after_25-macos-apps.sh.tmpl           # brew: apps, fonts, tmux, ffmpeg, Android
     ├── run_once_after_28-install-codex.sh.tmpl        # Codex CLI native installer
     ├── run_once_after_29-install-claude-code.sh.tmpl  # Claude Code native installer
     └── run_once_after_30-checks.sh.tmpl               # compiler/tmux checks

@@ -2,6 +2,10 @@
 
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
+# Android SDK (the android-commandlinetools cask; sdkmanager installs here).
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+
 [[ -o interactive ]] || return
 
 # mise must come before Homebrew in PATH so mise-managed CLIs win over any
