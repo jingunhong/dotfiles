@@ -10,7 +10,7 @@ into `$HOME` — no root needed anywhere.
 | Dotfiles | chezmoi |
 | Multiplexer | tmux (system package, or static binary pinned to 3.6b in `~/.local/bin` on no-root SLE) |
 | Runtimes + CLI tools | mise (python, node, neovim ≥ 0.12, ripgrep, fd, fzf, delta, gh, uv, tree-sitter; Java and agy on macOS) |
-| Editor | Neovim, kickstart-derived config on `vim.pack` (fzf-lua, oil.nvim, gitsigns, mason; clangd + basedpyright + ruff) |
+| Editor | Neovim, kickstart-derived config on `vim.pack` (fzf-lua, oil.nvim, gitsigns, mason; clangd + basedpyright + ruff + rust-analyzer) |
 | Diff review | delta as git pager |
 | macOS Homebrew | GUI apps, fonts, tmux, ffmpeg, and the Android SDK tools ONLY |
 
@@ -49,7 +49,8 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply jingunhong/dotfiles \
 
 Then restart your shell (or `exec $SHELL -l`) so mise activation takes effect,
 and start Neovim once — `vim.pack` clones plugins and mason installs the LSP
-servers (clangd, basedpyright, ruff) on first launch.
+servers (clangd, basedpyright, ruff) on first launch. rust-analyzer comes with
+Rust, from mise.
 
 **Coding agents** — Claude Code and the Codex CLI are installed by the
 bootstrap through their native installers, not mise
@@ -136,8 +137,8 @@ tmux                # split panes: prefix is C-a; C-a | vertical, C-a - horizont
 tmux show -g focus-events   # must be "on" (Neovim autoread of agent edits)
 ```
 
-LSP expectations: Python files attach basedpyright + ruff out of the box;
-C++ needs a `compile_commands.json` in the project root for clangd.
+LSP expectations: Python files attach basedpyright + ruff, and Rust files
+rust-analyzer, out of the box; C++ needs a `compile_commands.json` in the project root for clangd.
 
 ## Layout
 

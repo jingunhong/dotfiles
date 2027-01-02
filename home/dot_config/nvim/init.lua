@@ -214,7 +214,7 @@ vim.lsp.config('basedpyright', {
   },
 })
 
-vim.lsp.enable { 'clangd', 'basedpyright', 'ruff' }
+vim.lsp.enable { 'clangd', 'basedpyright', 'ruff', 'rust_analyzer' }
 
 -- ============================================================
 -- Treesitter
